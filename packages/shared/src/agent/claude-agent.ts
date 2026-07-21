@@ -1628,6 +1628,15 @@ export class ClaudeAgent extends BaseAgent {
         SDK_SLASH_COMMANDS.includes(commandName as typeof SDK_SLASH_COMMANDS[number]) &&
         !attachments?.length;
 
+      // Craft slash commands: transformed into regular messages before sending.
+      // /subagent <prompt> → instructs the model to use the subagent tool.
+      const subagentMatch = trimmedMessage.match(/^\/subagent\s+(.+)/is);
+      if (subagentMatch && !attachments?.length) {
+        const subagentPrompt = subagentMatch[1].trim();
+        userMessage = `Use the subagent tool with the following prompt: "${subagentPrompt}"`;
+        debug(`[chat] Transformed /subagent command into subagent tool request`);
+      }
+
       // For SDK-fork branches: prepend a one-time context hint so the model treats
       // the parent conversation history (already in the SDK's messages via --fork-session)
       // as part of this conversation. Without this, the model sees new session metadata

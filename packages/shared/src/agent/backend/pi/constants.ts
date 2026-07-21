@@ -46,4 +46,5 @@ export const PI_TOOL_NAME_MAP: Record<string, string> = {
   notebook_edit: 'NotebookEdit',
   glob: 'Glob',
   task: 'Task',
+  subagent: 'Subagent',
 };

@@ -933,7 +933,12 @@ export function FreeFormInput({
     else if (commandId === 'ask') onPermissionModeChange?.('ask')
     else if (commandId === 'allow-all') onPermissionModeChange?.('allow-all')
     else if (commandId === 'compact' && !isProcessing) onSubmit('/compact', undefined)
-  }, [onPermissionModeChange, isProcessing, onSubmit])
+    else if (commandId === 'subagent') {
+      // Insert /subagent prefix — user types their prompt after it
+      setInput('/subagent ')
+      syncToParent('/subagent ')
+    }
+  }, [onPermissionModeChange, isProcessing, onSubmit, setInput, syncToParent])
 
   // Handle folder selection from slash command menu
   const handleSlashFolderSelect = React.useCallback((path: string) => {
@@ -1460,8 +1465,14 @@ export function FreeFormInput({
   // Handle inline slash command selection (removes the /command text)
   const handleInlineSlashCommandSelect = React.useCallback((commandId: SlashCommandId) => {
     const newValue = inlineSlash.handleSelectCommand(commandId)
-    setInput(newValue)
-    syncToParent(newValue)
+    if (commandId === 'subagent') {
+      // Keep /subagent prefix in input for user to add their prompt
+      setInput('/subagent ')
+      syncToParent('/subagent ')
+    } else {
+      setInput(newValue)
+      syncToParent(newValue)
+    }
     richInputRef.current?.focus()
   }, [inlineSlash, syncToParent])
 

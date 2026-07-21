@@ -1360,6 +1360,16 @@ export default function App() {
           end: commandText.length,
         })
       }
+      if (commandMatch && commandMatch[1].toLowerCase() === 'subagent') {
+        const commandText = '/subagent'
+        badges.unshift({
+          type: 'command',
+          label: 'Subagent',
+          rawText: commandText,
+          start: 0,
+          end: commandText.length,
+        })
+      }
 
       // Step 4.2: Detect plan execution messages and create file badges
       // Pattern: "Read the plan at <path> and execute it."
